@@ -25,19 +25,9 @@ export default function Hero() {
       )}
 
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-28 pb-20 text-center sm:px-8 lg:px-[60px]">
-        <p
-          className="rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-card/60 px-4 py-2 text-[14px] text-soft backdrop-blur-sm"
-          style={{ '--delay': '0ms' }}
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-            <span className="relative h-2 w-2 rounded-full bg-accent" />
-          </span>
-          {h.status}
-        </p>
         <h1
           id="hero-title"
-          className="rise mx-auto mt-7 max-w-[11ch] text-[clamp(3.25rem,8vw,7rem)] md:max-w-[15ch] leading-[0.95] font-semibold tracking-[-0.045em] text-balance"
+          className="rise mx-auto max-w-[11ch] text-[clamp(3.25rem,8vw,7rem)] md:max-w-[15ch] leading-[0.95] font-semibold tracking-[-0.045em] text-balance"
           style={{ '--delay': '90ms' }}
         >
           {h.title}

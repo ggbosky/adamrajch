@@ -20,7 +20,6 @@ const en = {
   close: 'Close',
   hero: {
     image: null, // e.g. '/hero.jpg'
-    status: 'Available for selected projects',
     title: 'Brands that hold their shape.',
     text: 'I’m Adam Rajch, a brand & visual designer. I design identities, social content and the visual systems that hold them together. Based in Herning, Denmark, originally from Zlín.',
     primary: 'Start a project',
@@ -202,7 +201,6 @@ const cs = {
   close: 'Zavřít',
   hero: {
     image: null,
-    status: 'Volná kapacita pro vybrané projekty',
     title: 'Značky, které drží tvar.',
     text: 'Jsem Adam Rajch, brand & visual designer. Navrhuji vizuální identity, obsah pro sociální sítě a systémy, které to celé drží pohromadě. Žiju v Herningu v Dánsku, pocházím ze Zlína.',
     primary: 'Začít projekt',
