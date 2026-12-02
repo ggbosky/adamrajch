@@ -1,6 +1,5 @@
 import { profile, sections } from '../content'
 import { useLang } from '../lang'
-import Logo from './Logo'
 import Button from './Button'
 import Arrow from './Arrow'
 
@@ -14,8 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-4 pt-20 sm:px-8 lg:px-[60px]">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <Logo />
-            <p className="mt-6 max-w-[330px] text-[15px] leading-relaxed text-soft">{f.blurb}</p>
+            <p className="max-w-[330px] text-[15px] leading-relaxed text-soft">{f.blurb}</p>
             <Button href="#contact" className="mt-6 px-5 py-2.5">
               {t.navCta}
             </Button>
