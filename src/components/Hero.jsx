@@ -1,7 +1,6 @@
 import { useLang } from '../lang'
 import Magnetic from './Magnetic'
 import Button from './Button'
-import portrait from '../assets/adam.jpg'
 
 export default function Hero() {
   const { t } = useLang()
@@ -28,10 +27,9 @@ export default function Hero() {
 
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-28 pb-20 text-center sm:px-8 lg:px-[60px]">
         <p
-          className="rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-card/60 py-1.5 pr-4 pl-1.5 text-[14px] text-soft backdrop-blur-sm"
+          className="rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-card/60 px-4 py-2 text-[14px] text-soft backdrop-blur-sm"
           style={{ '--delay': '0ms' }}
         >
-          <img src={portrait} alt="Adam Rajch" className="h-8 w-8 rounded-full object-cover object-top" />
           <span className="relative flex h-2 w-2">
             <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
             <span className="relative h-2 w-2 rounded-full bg-accent" />
