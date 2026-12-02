@@ -11,7 +11,7 @@ export default function About() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
           <Reveal>
-            <h2 id="about-title" className="max-w-[12ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em]">
+            <h2 id="about-title" className="max-w-[12ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.025em]">
               {a.title}
             </h2>
             <p className="mt-6 text-[clamp(1.15rem,1.6vw,1.35rem)] leading-normal">{a.lead}</p>
@@ -24,7 +24,7 @@ export default function About() {
               {a.stats.map(([big, label]) => (
                 <div key={label}>
                   <dt className="sr-only">{label}</dt>
-                  <dd className="font-display text-[clamp(3.5rem,6vw,5rem)] leading-none font-semibold tracking-[-0.05em]">{big}</dd>
+                  <dd className="font-display text-[clamp(3.5rem,6vw,5rem)] leading-none font-semibold tracking-[-0.035em]">{big}</dd>
                   <dd className="mt-3 text-[15px] text-soft">{label}</dd>
                 </div>
               ))}

@@ -62,7 +62,7 @@ export default function Footer() {
 
         <p
           aria-hidden="true"
-          className="mt-20 font-display text-[clamp(3rem,9.5vw,9rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-white/[0.05] select-none"
+          className="mt-20 font-display text-[clamp(3rem,9.5vw,9rem)] leading-[0.9] font-semibold tracking-[-0.035em] text-white/[0.05] select-none"
         >
           {f.slogan}
         </p>

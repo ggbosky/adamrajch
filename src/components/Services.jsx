@@ -24,7 +24,7 @@ export default function Services() {
     <section id="services" aria-labelledby="services-title" className="bg-band py-24 md:py-32">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">
         <Reveal className="max-w-[640px]">
-          <h2 id="services-title" className="text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em] text-balance">
+          <h2 id="services-title" className="text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.025em] text-balance">
             {s.title}
           </h2>
           <p className="mt-5 text-[18px] leading-relaxed text-soft">{s.text}</p>

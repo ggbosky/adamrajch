@@ -80,7 +80,7 @@ export default function Contact() {
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_0%_0%,rgba(69,176,104,0.10),transparent_60%)]" />
           <div className="relative grid grid-cols-1 gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:p-14">
             <div className="flex flex-col">
-              <h2 id="contact-title" className="max-w-[11ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em]">
+              <h2 id="contact-title" className="max-w-[11ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.025em]">
                 {c.title}
               </h2>
               <p className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-soft">{c.text}</p>

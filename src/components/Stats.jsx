@@ -20,7 +20,7 @@ export default function Stats() {
                 </svg>
               )}
               {s.pre && <span className="text-2xl font-medium text-dim">{s.pre}</span>}
-              <span className="text-[clamp(2.75rem,5vw,3.75rem)] leading-none font-semibold tracking-[-0.045em]">{s.big}</span>
+              <span className="text-[clamp(2.75rem,5vw,3.75rem)] leading-none font-semibold tracking-[-0.03em]">{s.big}</span>
             </span>
             <span className="mt-3 text-[15px] text-soft">{s.label}</span>
           </Reveal>

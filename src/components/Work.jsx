@@ -59,7 +59,7 @@ function Card({ item, delay }) {
             </span>
           </p>
         </div>
-        <h3 className="mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">
+        <h3 className="mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance">
           {item.role}
         </h3>
         <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-soft">{item.description}</p>
@@ -83,7 +83,7 @@ export default function Work() {
     <section id="work" aria-labelledby="work-title" className="bg-bg pb-24 md:pb-32">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">
         <Reveal className="mx-auto max-w-[820px] text-center">
-          <h2 id="work-title" className="text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em] text-balance">
+          <h2 id="work-title" className="text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.025em] text-balance">
             {w.title}
           </h2>
           <p className="mt-4 text-[18px] text-soft">{w.text}</p>
@@ -102,7 +102,7 @@ export default function Work() {
               +
             </span>
             <div>
-              <h3 className="max-w-[14ch] text-[clamp(2rem,3.4vw,3rem)] leading-[1] font-semibold tracking-[-0.04em]">{w.next.title}</h3>
+              <h3 className="max-w-[14ch] text-[clamp(2rem,3.4vw,3rem)] leading-[1] font-semibold tracking-[-0.025em]">{w.next.title}</h3>
               <p className="mt-4 max-w-[42ch] text-[16px] leading-relaxed text-soft">{w.next.text}</p>
               <Button href="#contact" arrow className="mt-8">
                 {w.next.cta}

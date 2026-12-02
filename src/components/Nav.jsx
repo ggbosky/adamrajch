@@ -119,7 +119,7 @@ export default function Nav({ active }) {
               <a
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-2xl tracking-[-0.03em] hover:bg-raise"
+                className="flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-2xl tracking-[-0.015em] hover:bg-raise"
               >
                 {t.nav[id]}
                 {active === id && <span className="h-2 w-2 rounded-full bg-accent" />}

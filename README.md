@@ -31,9 +31,9 @@ public/                 favicon.svg, og.png (náhled pro sdílení)
 ## Design
 
 - Tmavá paleta: `#0E100E` / `#171A17` (pozadí), `#F2F4EF` (text), `#45B068` (zelený akcent)
-- Písmo: Space Grotesk (nadpisy) + DM Sans (text), Instrument Serif na obálce BA Fashion
-- Projekty mají navržené obálky (`src/components/Cover.jsx`). Skutečné fotky stačí nahrát do `public/`
-  a v `src/content.js` vyplnit `image` u projektu, `portrait` v profilu nebo `hero.image`.
+- Písmo: Familjen Grotesk (nadpisy) + Schibsted Grotesk (text)
+- Loga firem jsou vektorově v `src/components/Logos.jsx`, logo BA Fashion a fotky v `src/assets/`.
+  Fotky projektů stačí nahrát do `public/` a v `src/content.js` vyplnit `image` u projektu nebo `hero.image`.
 - Respektuje `prefers-reduced-motion`, plně ovladatelné klávesnicí
 
 ## Nasazení

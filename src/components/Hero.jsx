@@ -18,7 +18,7 @@ export default function Hero() {
           {/* studio floor */}
           <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(to_bottom,transparent,rgba(255,255,255,0.025))] [mask-image:linear-gradient(to_bottom,transparent,#000)]" />
           <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.035)_0_1px,transparent_1px_120px)] [mask-image:linear-gradient(to_bottom,transparent,#000_70%)] [transform:perspective(600px)_rotateX(60deg)] origin-bottom" />
-          <p className="absolute inset-x-0 bottom-[-0.18em] hidden text-center sm:block font-display text-[clamp(7rem,30vw,30rem)] leading-none font-bold tracking-[-0.07em] whitespace-nowrap text-white/[0.035] select-none">
+          <p className="absolute inset-x-0 bottom-[-0.18em] hidden text-center sm:block font-display text-[clamp(7rem,30vw,30rem)] leading-none font-bold tracking-[-0.05em] whitespace-nowrap text-white/[0.035] select-none">
             Adam Rajch
           </p>
         </div>
@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-[1440px] px-4 pt-28 pb-20 text-center sm:px-8 lg:px-[60px]">
         <h1
           id="hero-title"
-          className="rise mx-auto max-w-[11ch] text-[clamp(3.25rem,8vw,7rem)] md:max-w-[15ch] leading-[0.95] font-semibold tracking-[-0.045em] text-balance"
+          className="rise mx-auto max-w-[11ch] text-[clamp(3.25rem,8vw,7rem)] md:max-w-[15ch] leading-[0.95] font-semibold tracking-[-0.03em] text-balance"
           style={{ '--delay': '90ms' }}
         >
           {h.title}
