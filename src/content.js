@@ -1,5 +1,5 @@
 // All copy lives here. Edit this file to update the site — no component changes needed.
-// Images: drop files into /public and set `image` / `portrait` / `hero.image` to e.g. '/work/lumaa.jpg'.
+// Images: project photos go in /public (set `image` on a work item, or `hero.image`). Portrait: src/assets/adam.jpg
 
 export const profile = {
   name: 'Adam Rajch',
@@ -7,7 +7,6 @@ export const profile = {
   phone: '+420 604 552 104',
   phoneHref: 'tel:+420604552104',
   linkedin: 'https://www.linkedin.com/in/adam-rajch-80bb162a7/',
-  portrait: null, // e.g. '/adam.jpg'
 }
 
 export const sections = ['work', 'services', 'process', 'about', 'contact']

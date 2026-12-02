@@ -1,4 +1,4 @@
-import { profile } from '../content'
+import portrait from '../assets/adam.jpg'
 import { useLang } from '../lang'
 import Reveal from './Reveal'
 
@@ -32,24 +32,14 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={120}>
-            <figure>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-card">
-                {profile.portrait ? (
-                  <img src={profile.portrait} alt="Adam Rajch" className="h-full w-full object-cover" loading="lazy" />
-                ) : (
-                  <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,#2a302a,#121412_70%)]">
-                    <span className="absolute inset-0 grid place-items-center font-display text-[clamp(9rem,22vw,18rem)] leading-none font-bold tracking-[-0.08em] text-white/[0.07]">
-                      AR
-                    </span>
-                    <span className="absolute top-1/2 left-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-accent font-display text-3xl font-bold tracking-[-0.04em] text-accent">
-                      AR
-                    </span>
-                  </div>
-                )}
-                <span className="absolute bottom-5 left-5 rounded-full bg-bg/80 px-4 py-2 text-[14px] backdrop-blur-sm">
-                  {a.portraitCaption}
-                </span>
+            <figure className="mx-auto w-full max-w-[440px] lg:mr-0">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#f4f4f2]">
+                <img src={portrait} alt="Adam Rajch" className="h-full w-full object-cover object-top" loading="lazy" />
               </div>
+              <figcaption className="mt-3 flex items-center gap-2 text-[14px] text-soft">
+                <span aria-hidden="true" className="h-2 w-2 bg-accent" />
+                {a.portraitCaption}
+              </figcaption>
             </figure>
           </Reveal>
         </div>

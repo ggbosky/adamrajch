@@ -1,34 +1,71 @@
 import { useLang } from '../lang'
 import Reveal from './Reveal'
-import Cover from './Cover'
 import Button from './Button'
+import { LumaaMark, LvlupMark, PuffinsLogo } from './Logos'
+import baLogo from '../assets/ba-fashion.png'
+
+// Each project is shown on its company's own colour with its real logo.
+const brands = {
+  ba: {
+    panel: 'bg-[#efede8]',
+    tile: 'bg-[#efede8]',
+    mark: (cls) => <img src={baLogo} alt="BA Fashion VIA 2026" className={cls} />,
+    big: 'w-[52%] max-w-[280px]',
+    small: 'w-[86%]',
+  },
+  lumaa: {
+    panel: 'bg-[#111114]',
+    tile: 'bg-[#111114]',
+    mark: (cls) => <LumaaMark className={`text-white ${cls}`} title="Lumaa Solutions" />,
+    big: 'h-64 w-64',
+    small: 'h-11 w-11',
+  },
+  lvlup: {
+    panel: 'bg-[#3327dd]',
+    tile: 'bg-[#3327dd]',
+    mark: (cls) => <LvlupMark className={`text-white ${cls}`} title="lvlup" />,
+    big: 'h-52 w-52',
+    small: 'h-11 w-11',
+  },
+}
 
 function Card({ item, delay }) {
+  const b = brands[item.cover]
   return (
-    <Reveal as="article" delay={delay} className="group flex flex-col overflow-hidden rounded-[28px] bg-card">
-      <div className="relative isolate h-[300px] overflow-hidden sm:h-[340px]">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 transition-transform duration-[1400ms] ease-expo group-hover:scale-[1.04]">
-          <Cover kind={item.cover} image={item.image} alt={item.org} />
-        </div>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-card to-transparent" />
-        <span className="absolute top-5 left-5 rounded-full bg-bg/80 px-3.5 py-2 text-[13px] font-medium text-fg tabular-nums backdrop-blur-sm">
+    <Reveal as="article" delay={delay} className="group flex flex-col overflow-hidden rounded-md border border-line bg-card">
+      <div className={`relative grid h-[240px] place-items-center overflow-hidden sm:h-[300px] ${b.panel}`}>
+        {item.image ? (
+          <img src={item.image} alt={item.org} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        ) : (
+          <div className="grid w-full place-items-center transition-transform duration-[1200ms] ease-expo group-hover:scale-[1.05]">
+            {b.mark(b.big)}
+          </div>
+        )}
+        <span className="absolute top-4 left-4 rounded-[4px] bg-bg/85 px-2.5 py-1.5 text-[13px] font-medium text-fg tabular-nums">
           {item.period}
         </span>
       </div>
 
-      <div className="flex-1 px-6 pt-2 pb-7 md:px-8 md:pb-8">
-        <p className="flex flex-wrap items-center gap-2 text-[15px] text-soft">
-          <span className="font-semibold text-fg">{item.org}</span>
-          <span>{item.context}</span>
-          {item.tag && <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-[13px] text-accent">{item.tag}</span>}
-        </p>
-        <h3 className="mt-2 text-[clamp(1.75rem,2.8vw,2.375rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">
+      <div className="flex-1 p-6 md:p-8">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className={`grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[4px] ${b.tile}`}>
+            {b.mark(b.small)}
+          </span>
+          <p className="min-w-0 text-[15px] leading-snug">
+            <span className="block font-semibold">{item.org}</span>
+            <span className="block text-soft">
+              {item.context}
+              {item.tag && <span className="text-accent"> · {item.tag}</span>}
+            </span>
+          </p>
+        </div>
+        <h3 className="mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">
           {item.role}
         </h3>
-        <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-soft">{item.description}</p>
+        <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-soft">{item.description}</p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {item.methods.map((m) => (
-            <li key={m} className="rounded-full border border-white/20 px-3.5 py-1.5 text-[13px]">
+            <li key={m} className="rounded-[4px] border border-white/20 px-2.5 py-1 text-[13px]">
               {m}
             </li>
           ))}
@@ -59,15 +96,9 @@ export default function Work() {
 
           <Reveal
             delay={100}
-            className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-band p-6 md:min-h-[600px] md:p-8"
+            className="flex min-h-[380px] flex-col justify-between rounded-md border border-line bg-band p-6 md:p-8"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-10 -right-6 font-display text-[16rem] leading-none font-bold tracking-[-0.08em] text-white/[0.03]"
-            >
-              04
-            </span>
-            <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full border border-white/20 text-2xl text-accent">
+            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-[4px] border border-white/25 text-2xl text-accent">
               +
             </span>
             <div>
@@ -80,8 +111,11 @@ export default function Work() {
           </Reveal>
         </div>
 
-        <Reveal as="p" className="mx-auto mt-10 max-w-[760px] text-center text-[15px] leading-relaxed text-dim">
-          {w.also}
+        <Reveal className="mx-auto mt-10 flex max-w-[820px] items-center gap-4 rounded-md border border-line p-4 md:p-5">
+          <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[4px] bg-white">
+            <PuffinsLogo className="h-10 w-10" />
+          </span>
+          <p className="text-[15px] leading-relaxed text-soft">{w.also}</p>
         </Reveal>
       </div>
     </section>

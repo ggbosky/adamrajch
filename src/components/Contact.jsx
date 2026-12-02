@@ -27,7 +27,7 @@ async function copyText(text) {
 }
 
 const field =
-  'w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[16px] text-fg placeholder:text-white/45 transition-colors focus:border-accent/70 focus:bg-white/[0.06] focus:outline-none'
+  'w-full rounded-[4px] border border-white/15 bg-white/[0.04] px-4 py-3.5 text-[16px] text-fg placeholder:text-white/45 transition-colors focus:border-accent/70 focus:bg-white/[0.06] focus:outline-none'
 
 export default function Contact() {
   const { t } = useLang()
@@ -76,8 +76,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-bg py-16 md:py-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">
-        <Reveal className="relative overflow-hidden rounded-[32px] bg-band">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_0%_0%,rgba(69,176,104,0.10),transparent_60%)]" />
+        <Reveal className="relative overflow-hidden rounded-md border border-line bg-band">
           <div className="relative grid grid-cols-1 gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:p-14">
             <div className="flex flex-col">
               <h2 id="contact-title" className="max-w-[11ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em]">
@@ -95,7 +94,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={onCopy}
-                      className={`cursor-pointer rounded-full px-3 py-1 text-[13px] font-semibold transition-colors ${
+                      className={`cursor-pointer rounded-[4px] px-3 py-1 text-[13px] font-semibold transition-colors ${
                         copied ? 'bg-accent text-bg' : 'bg-raise text-soft hover:text-fg'
                       }`}
                     >
@@ -137,7 +136,7 @@ export default function Contact() {
             <form
               onSubmit={onSubmit}
               noValidate
-              className="rounded-[24px] border border-line bg-card/90 p-5 sm:p-8"
+              className="rounded-md border border-line bg-card p-5 sm:p-8"
             >
               <fieldset>
                 <legend className="text-[15px] font-semibold">{f.need}</legend>
@@ -150,7 +149,7 @@ export default function Contact() {
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggle(n)}
-                        className={`cursor-pointer rounded-full border px-4 py-2.5 text-[15px] transition-colors duration-300 ${
+                        className={`cursor-pointer rounded-[4px] border px-4 py-2.5 text-[15px] transition-colors duration-300 ${
                           on ? 'border-accent bg-accent text-bg' : 'border-white/15 hover:border-white/40'
                         }`}
                       >
@@ -182,7 +181,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="mt-6 w-full cursor-pointer rounded-full bg-accent px-6 py-4 text-[16px] font-semibold text-bg shadow-[0_10px_40px_-12px_rgba(69,176,104,0.6)] transition-colors hover:bg-accent-hi"
+                className="mt-6 w-full cursor-pointer rounded-[4px] bg-accent px-6 py-4 text-[16px] font-semibold text-bg transition-colors hover:bg-accent-hi"
               >
                 {f.submit}
               </button>

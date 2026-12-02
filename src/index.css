@@ -14,7 +14,6 @@
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -82,10 +81,6 @@ html body,
   to { opacity: 1; transform: none; }
 }
 
-/* Masonry column fade (like a scrolling wall of cards) */
-.fade-y {
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-}
 
 /* Hide scrollbar on chip rows */
 .no-bar { scrollbar-width: none; }
