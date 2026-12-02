@@ -44,7 +44,7 @@ export default function Services() {
                 tabIndex={tab === g.id ? 0 : -1}
                 onClick={() => setTab(g.id)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`cursor-pointer rounded-[4px] px-5 py-3 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 ${
+                className={`cursor-pointer rounded-full px-5 py-3 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 ${
                   tab === g.id ? 'bg-accent text-bg' : 'bg-card text-fg hover:bg-raise'
                 }`}
               >

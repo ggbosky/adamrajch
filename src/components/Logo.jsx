@@ -3,7 +3,7 @@ export default function Logo({ className = '' }) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
         aria-hidden="true"
-        className="grid h-10 w-10 place-items-center rounded-[4px] bg-accent text-bg font-display text-[13px] font-bold tracking-[-0.04em] "
+        className="grid h-10 w-10 place-items-center rounded-full border-2 border-accent font-display text-[13px] font-bold tracking-[-0.04em] text-accent"
       >
         AR
       </span>

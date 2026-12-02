@@ -10,7 +10,7 @@ const brands = {
     panel: 'bg-[#efede8]',
     tile: 'bg-[#efede8]',
     mark: (cls) => <img src={baLogo} alt="BA Fashion VIA 2026" className={cls} />,
-    big: 'w-[52%] max-w-[280px]',
+    big: 'w-[62%] max-w-[360px]',
     small: 'w-[86%]',
   },
   lumaa: {
@@ -32,7 +32,7 @@ const brands = {
 function Card({ item, delay }) {
   const b = brands[item.cover]
   return (
-    <Reveal as="article" delay={delay} className="group flex flex-col overflow-hidden rounded-md border border-line bg-card">
+    <Reveal as="article" delay={delay} className="group flex flex-col overflow-hidden rounded-[28px] bg-card">
       <div className={`relative grid h-[240px] place-items-center overflow-hidden sm:h-[300px] ${b.panel}`}>
         {item.image ? (
           <img src={item.image} alt={item.org} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
@@ -41,21 +41,21 @@ function Card({ item, delay }) {
             {b.mark(b.big)}
           </div>
         )}
-        <span className="absolute top-4 left-4 rounded-[4px] bg-bg/85 px-2.5 py-1.5 text-[13px] font-medium text-fg tabular-nums">
+        <span className="absolute top-5 left-5 rounded-full bg-bg/80 px-3.5 py-2 backdrop-blur-sm text-[13px] font-medium text-fg tabular-nums">
           {item.period}
         </span>
       </div>
 
       <div className="flex-1 p-6 md:p-8">
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className={`grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[4px] ${b.tile}`}>
+          <span aria-hidden="true" className={`grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl ${b.tile}`}>
             {b.mark(b.small)}
           </span>
           <p className="min-w-0 text-[15px] leading-snug">
             <span className="block font-semibold">{item.org}</span>
             <span className="block text-soft">
               {item.context}
-              {item.tag && <span className="text-accent"> · {item.tag}</span>}
+              {item.tag && <span className="ml-2 rounded-full bg-accent/15 px-2.5 py-0.5 text-[13px] text-accent">{item.tag}</span>}
             </span>
           </p>
         </div>
@@ -65,7 +65,7 @@ function Card({ item, delay }) {
         <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-soft">{item.description}</p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {item.methods.map((m) => (
-            <li key={m} className="rounded-[4px] border border-white/20 px-2.5 py-1 text-[13px]">
+            <li key={m} className="rounded-full border border-white/20 px-3.5 py-1.5 text-[13px]">
               {m}
             </li>
           ))}
@@ -96,9 +96,9 @@ export default function Work() {
 
           <Reveal
             delay={100}
-            className="flex min-h-[380px] flex-col justify-between rounded-md border border-line bg-band p-6 md:p-8"
+            className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-band p-6 md:p-8"
           >
-            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-[4px] border border-white/25 text-2xl text-accent">
+            <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full border border-white/20 text-2xl text-accent">
               +
             </span>
             <div>
@@ -111,8 +111,8 @@ export default function Work() {
           </Reveal>
         </div>
 
-        <Reveal className="mx-auto mt-10 flex max-w-[820px] items-center gap-4 rounded-md border border-line p-4 md:p-5">
-          <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-[4px] bg-white">
+        <Reveal className="mx-auto mt-10 flex max-w-[820px] items-center gap-4 rounded-[24px] border border-line p-4 md:p-5">
+          <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white">
             <PuffinsLogo className="h-10 w-10" />
           </span>
           <p className="text-[15px] leading-relaxed text-soft">{w.also}</p>

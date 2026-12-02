@@ -6,9 +6,9 @@ function Step({ i, name, text }) {
   return (
     <Reveal
       delay={(i % 2) * 90}
-      className="rounded-md border border-line bg-card p-7 transition-colors duration-500 ease-expo hover:bg-raise md:p-8"
+      className="rounded-[24px] bg-card p-7 transition-colors duration-500 ease-expo hover:bg-raise md:p-8"
     >
-      <span className="font-display text-[15px] font-semibold text-accent tabular-nums">
+      <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-accent/15 px-3 font-display text-[15px] font-semibold text-accent">
         {String(i + 1).padStart(2, '0')}
       </span>
       <h3 className="mt-6 text-[26px] leading-tight font-semibold tracking-[-0.03em]">{name}</h3>
@@ -30,7 +30,7 @@ export default function Process() {
           </p>
           <div aria-hidden="true" className="mt-6 flex gap-2">
             {p.steps.map((_, i) => (
-              <span key={i} className="h-1.5 w-8 bg-accent" />
+              <span key={i} className="h-2 w-8 rounded-full bg-accent" />
             ))}
           </div>
           <h2 id="process-title" className="mt-8 max-w-[12ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1] font-semibold tracking-[-0.04em]">
