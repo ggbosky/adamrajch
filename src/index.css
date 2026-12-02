@@ -19,36 +19,42 @@
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Unlayered on purpose: these must win over any host/embed stylesheet
+   (layered Tailwind base styles lose to unlayered CSS). */
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+html body,
+#root {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 @layer base {
-  html {
-    background: var(--color-bg);
-    color: var(--color-fg);
-    color-scheme: dark;
-    scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background: var(--color-bg);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
+}
 
-  ::selection {
-    background: var(--color-accent);
-    color: var(--color-bg);
-  }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
 
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* ── Reveal on scroll ───────────────────────────────────── */
