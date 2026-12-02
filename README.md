@@ -23,7 +23,7 @@ src/
   App.jsx               layout: navigace, hero, čísla, práce, služby, postup, o mně, kontakt
   index.css             design tokeny (@theme), reveal animace
   components/           Nav, Hero, Stats, Work, Cover, Services, Process, About, Contact, Footer
-                        Magnetic (magnetické CTA), Reveal (odhalení při scrollu)
+                        Logos (vektorová loga firem), Reveal (odhalení při scrollu)
   hooks/                useActiveSection (zvýraznění aktivní sekce v menu)
 public/                 favicon.svg, og.png (náhled pro sdílení)
 ```

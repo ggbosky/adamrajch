@@ -1,5 +1,4 @@
 import { useLang } from '../lang'
-import Magnetic from './Magnetic'
 import Button from './Button'
 
 export default function Hero() {
@@ -50,11 +49,9 @@ export default function Hero() {
           {h.text}
         </p>
         <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ '--delay': '270ms' }}>
-          <Magnetic>
-            <Button href="#contact" arrow className="shadow-[0_10px_40px_-10px_rgba(69,176,104,0.55)]">
-              {h.primary}
-            </Button>
-          </Magnetic>
+          <Button href="#contact" arrow className="shadow-[0_10px_40px_-10px_rgba(69,176,104,0.55)]">
+            {h.primary}
+          </Button>
           <Button href="#work" variant="outline">
             {h.secondary}
           </Button>
