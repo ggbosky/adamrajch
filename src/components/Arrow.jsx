@@ -4,13 +4,14 @@ export default function Arrow({ className = '', dir = 'right' }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      className={`inline-block h-[0.8em] w-[0.8em] ${rotate} ${className}`}
+      className={`inline-block h-[0.85em] w-[0.85em] shrink-0 ${rotate} ${className}`}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="square"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path d="M1 8h13M9 3l5 5-5 5" />
+      <path d="M2 8h12M9 3l5 5-5 5" />
     </svg>
   )
 }

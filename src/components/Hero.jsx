@@ -1,87 +1,64 @@
-import { profile } from '../content'
 import { useLang } from '../lang'
 import Magnetic from './Magnetic'
-import Reveal from './Reveal'
-import Arrow from './Arrow'
-
-function Cell({ label, children, className = '', delay = 0 }) {
-  return (
-    <Reveal delay={delay} className={`border-line p-4 md:p-6 ${className}`}>
-      <dt className="mb-3 font-mono text-[11px] tracking-[0.08em] text-mute uppercase">{label}</dt>
-      <dd className="text-[15px] leading-snug md:text-base">{children}</dd>
-    </Reveal>
-  )
-}
+import Button from './Button'
 
 export default function Hero() {
   const { t } = useLang()
   const h = t.hero
 
   return (
-    <section id="top" aria-labelledby="hero-name" className="border-b border-line">
-      <div className="px-4 pt-8 md:px-8 md:pt-12">
-        <div className="flex justify-between font-mono text-[11px] tracking-[0.08em] text-mute uppercase">
-          <span>{h.kicker} — 2026</span>
-          <span className="hidden sm:inline">{h.role}</span>
-          <span>Vol. 01</span>
+    <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+      {h.image ? (
+        <>
+          <img src={h.image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-bg/40 via-bg/30 to-bg" />
+        </>
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_38%,#262b26_0%,#141714_55%,#0e100e_100%)]" />
+          {/* studio floor */}
+          <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[linear-gradient(to_bottom,transparent,rgba(255,255,255,0.025))] [mask-image:linear-gradient(to_bottom,transparent,#000)]" />
+          <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.035)_0_1px,transparent_1px_120px)] [mask-image:linear-gradient(to_bottom,transparent,#000_70%)] [transform:perspective(600px)_rotateX(60deg)] origin-bottom" />
+          <p className="absolute inset-x-0 bottom-[-0.18em] hidden text-center sm:block font-display text-[clamp(7rem,30vw,30rem)] leading-none font-bold tracking-[-0.07em] whitespace-nowrap text-white/[0.035] select-none">
+            Adam Rajch
+          </p>
         </div>
+      )}
 
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-28 pb-20 text-center sm:px-8 lg:px-[60px]">
+        <p
+          className="rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-card/60 px-4 py-2 text-[14px] text-soft backdrop-blur-sm"
+          style={{ '--delay': '0ms' }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+            <span className="relative h-2 w-2 rounded-full bg-accent" />
+          </span>
+          {h.status}
+        </p>
         <h1
-          id="hero-name"
-          className="mt-6 font-display text-[clamp(5rem,27vw,10rem)] font-semibold leading-[0.8] tracking-[-0.06em] md:mt-10 md:text-[clamp(6rem,16.6vw,19.5rem)]"
+          id="hero-title"
+          className="rise mx-auto mt-7 max-w-[11ch] text-[clamp(3.25rem,8vw,7rem)] md:max-w-[15ch] leading-[0.95] font-semibold tracking-[-0.045em] text-balance"
+          style={{ '--delay': '90ms' }}
         >
-          <span className="mask">
-            <span style={{ '--delay': '80ms' }}>Adam</span>
-          </span>
-          <br className="md:hidden" />
-          <span className="hidden md:inline"> </span>
-          <span className="mask">
-            <span style={{ '--delay': '200ms' }}>
-              Rajch<span className="text-accent">.</span>
-            </span>
-          </span>
+          {h.title}
         </h1>
-      </div>
-
-      <div className="mt-10 grid grid-cols-1 border-t border-line md:mt-14 lg:grid-cols-12">
-        <Reveal
-          as="p"
-          delay={300}
-          className="border-b border-line p-4 text-[clamp(1.35rem,2.4vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.025em] text-balance md:p-6 lg:col-span-7 lg:border-r lg:border-b-0 lg:pr-12"
+        <p
+          className="rise mx-auto mt-7 max-w-[560px] text-[17px] leading-relaxed text-soft md:text-[18px]"
+          style={{ '--delay': '180ms' }}
         >
-          {h.statement}
-        </Reveal>
-
-        <dl className="grid grid-cols-2 lg:col-span-5">
-          <Cell label={h.labels.role} delay={380} className="border-r border-b">
-            {h.role}
-          </Cell>
-          <Cell label={h.labels.status} delay={440} className="border-b">
-            <span className="flex items-start gap-2">
-              <span aria-hidden="true" className="blink mt-[0.4em] h-2 w-2 shrink-0 bg-accent" />
-              {h.status}
-            </span>
-          </Cell>
-          <Cell label={h.labels.based} delay={500} className="border-r">
-            {h.based}
-            <span className="mt-1 block font-mono text-[11px] text-mute">{profile.coords}</span>
-          </Cell>
-          <Reveal delay={560} className="flex items-center justify-center p-4 md:p-6">
-            <Magnetic>
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center gap-3 overflow-hidden bg-ink px-4 py-4 whitespace-nowrap sm:px-5 font-mono text-[12px] tracking-[0.06em] text-paper uppercase md:px-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-expo group-hover:scale-x-100"
-                />
-                <span className="relative">{h.cta}</span>
-                <Arrow className="relative transition-transform duration-500 ease-expo group-hover:translate-x-1" />
-              </a>
-            </Magnetic>
-          </Reveal>
-        </dl>
+          {h.text}
+        </p>
+        <div className="rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ '--delay': '270ms' }}>
+          <Magnetic>
+            <Button href="#contact" arrow className="shadow-[0_10px_40px_-10px_rgba(69,176,104,0.55)]">
+              {h.primary}
+            </Button>
+          </Magnetic>
+          <Button href="#work" variant="outline">
+            {h.secondary}
+          </Button>
+        </div>
       </div>
     </section>
   )

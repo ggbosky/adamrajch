@@ -20,18 +20,20 @@ Veškeré texty (EN i CS) jsou v jednom souboru `src/content.js` — projekty, d
 ```
 src/
   content.js            texty EN / CS + kontaktní údaje
-  App.jsx               layout: top bar, hero, sticky aside + obsah, kontakt
-  index.css             design tokeny (@theme), grain, reveal animace
-  components/           TopBar, Hero, Aside, Work, Approach, Credentials, Contact, Footer
+  App.jsx               layout: navigace, hero, čísla, práce, služby, postup, o mně, kontakt
+  index.css             design tokeny (@theme), reveal animace
+  components/           Nav, Hero, Stats, Work, Cover, Services, Process, About, Contact, Footer
                         Magnetic (magnetické CTA), Reveal (odhalení při scrollu)
-  hooks/                useClock (živý čas v Herningu), useActiveSection
+  hooks/                useActiveSection (zvýraznění aktivní sekce v menu)
 public/                 favicon.svg, og.png (náhled pro sdílení)
 ```
 
 ## Design
 
-- Paleta: `#F4F3EF` (alabaster), `#111111` (ink), `#FF3B00` (International Orange)
-- Písmo: Space Grotesk (nadpisy) + JetBrains Mono (metadata)
+- Tmavá paleta: `#0E100E` / `#171A17` (pozadí), `#F2F4EF` (text), `#45B068` (zelený akcent)
+- Písmo: Space Grotesk (nadpisy) + DM Sans (text), Instrument Serif na obálce BA Fashion
+- Projekty mají navržené obálky (`src/components/Cover.jsx`). Skutečné fotky stačí nahrát do `public/`
+  a v `src/content.js` vyplnit `image` u projektu, `portrait` v profilu nebo `hero.image`.
 - Respektuje `prefers-reduced-motion`, plně ovladatelné klávesnicí
 
 ## Nasazení

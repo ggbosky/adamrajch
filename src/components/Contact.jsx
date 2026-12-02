@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { profile } from '../content'
 import { useLang } from '../lang'
 import Reveal from './Reveal'
-import Arrow from './Arrow'
 
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
-    // Fallback for insecure contexts / older browsers
     const ta = document.createElement('textarea')
     ta.value = text
     ta.setAttribute('readonly', '')
@@ -28,97 +26,179 @@ async function copyText(text) {
   }
 }
 
+const field =
+  'w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[16px] text-fg placeholder:text-dim transition-colors focus:border-accent/70 focus:bg-white/[0.06] focus:outline-none'
+
 export default function Contact() {
   const { t } = useLang()
   const c = t.contact
-  const [state, setState] = useState('idle') // idle | copied | failed
+  const f = c.form
+  const [copied, setCopied] = useState(false)
+  const [needs, setNeeds] = useState([])
+  const [status, setStatus] = useState('idle') // idle | missing | opening
   const timer = useRef(0)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const onCopy = async () => {
-    const ok = await copyText(profile.email)
-    setState(ok ? 'copied' : 'failed')
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setState('idle'), 2200)
+    if (await copyText(profile.email)) {
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 2000)
+    }
   }
 
-  const label = state === 'copied' ? c.copied : state === 'failed' ? c.copyFailed : c.copyHint
+  const toggle = (n) => setNeeds((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]))
 
-  const links = [
-    { k: c.email, v: c.mailto, href: `mailto:${profile.email}` },
-    { k: c.phone, v: profile.phone, href: profile.phoneHref },
-    { k: c.linkedin, v: profile.linkedinLabel, href: profile.linkedin, ext: true },
-  ]
+  const onSubmit = (e) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const name = String(data.get('name') || '').trim()
+    const reach = String(data.get('reach') || '').trim()
+    if (!name || !reach) {
+      setStatus('missing')
+      return
+    }
+    const brand = String(data.get('brand') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    const lines = [
+      needs.length ? `${f.need} ${needs.join(', ')}` : null,
+      brand ? `${f.brand}: ${brand}` : null,
+      message ? `\n${message}\n` : null,
+      `— ${name}`,
+      reach,
+    ].filter(Boolean)
+    const subject = `${f.subject}${brand ? ` — ${brand}` : ''}`
+    setStatus('opening')
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`
+  }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-paper">
-      <div className="flex items-end justify-between border-b border-line px-4 pt-14 pb-5 md:px-8 md:pt-24">
-        <Reveal as="h2" id="contact-title" className="text-[clamp(2rem,4.5vw,4rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">
-          <span className="mb-4 block font-mono text-[11px] font-normal tracking-[0.08em] text-mute uppercase">04 / {c.title}</span>
-          {c.heading}
+    <section id="contact" aria-labelledby="contact-title" className="bg-bg py-16 md:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[60px]">
+        <Reveal className="relative overflow-hidden rounded-[32px] bg-band">
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_0%_0%,rgba(69,176,104,0.10),transparent_60%)]" />
+          <div className="relative grid grid-cols-1 gap-12 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:p-14">
+            <div className="flex flex-col">
+              <h2 id="contact-title" className="max-w-[11ch] text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em]">
+                {c.title}
+              </h2>
+              <p className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-soft">{c.text}</p>
+
+              <dl className="mt-auto grid grid-cols-1 gap-7 border-t border-line pt-8 sm:grid-cols-2 max-lg:mt-12">
+                <div>
+                  <dt className="text-[14px] text-dim">{c.labels.email}</dt>
+                  <dd className="mt-2 flex flex-wrap items-center gap-3">
+                    <a href={`mailto:${profile.email}`} className="text-[17px] underline decoration-white/30 underline-offset-4 hover:decoration-accent">
+                      {profile.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onCopy}
+                      className={`cursor-pointer rounded-full px-3 py-1 text-[13px] font-semibold transition-colors ${
+                        copied ? 'bg-accent text-bg' : 'bg-raise text-soft hover:text-fg'
+                      }`}
+                    >
+                      {copied ? c.copied : c.copy}
+                    </button>
+                    <span role="status" aria-live="polite" className="sr-only">
+                      {copied ? c.copied : ''}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[14px] text-dim">{c.labels.phone}</dt>
+                  <dd className="mt-2">
+                    <a href={profile.phoneHref} className="text-[17px] underline decoration-white/30 underline-offset-4 tabular-nums hover:decoration-accent">
+                      {profile.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[14px] text-dim">{c.labels.linkedin}</dt>
+                  <dd className="mt-2">
+                    <a
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[17px] underline decoration-white/30 underline-offset-4 hover:decoration-accent"
+                    >
+                      in/adam-rajch ↗
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[14px] text-dim">{c.labels.based}</dt>
+                  <dd className="mt-2 text-[17px]">{c.based}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <form
+              onSubmit={onSubmit}
+              noValidate
+              className="rounded-[24px] border border-line bg-card/90 p-5 sm:p-8"
+            >
+              <fieldset>
+                <legend className="text-[15px] font-semibold">{f.need}</legend>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {f.needs.map((n) => {
+                    const on = needs.includes(n)
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => toggle(n)}
+                        className={`cursor-pointer rounded-full border px-4 py-2.5 text-[15px] transition-colors duration-300 ${
+                          on ? 'border-accent bg-accent text-bg' : 'border-white/15 hover:border-white/40'
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    )
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="text-[15px] font-semibold">{f.name}</span>
+                  <input id="cf-name" name="name" autoComplete="name" placeholder={f.namePh} className={`${field} mt-2`} />
+                </label>
+                <label className="block">
+                  <span className="text-[15px] font-semibold">{f.brand}</span>
+                  <input id="cf-brand" name="brand" autoComplete="organization" placeholder={f.brandPh} className={`${field} mt-2`} />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="text-[15px] font-semibold">{f.reach}</span>
+                  <input id="cf-reach" name="reach" autoComplete="email" placeholder={f.reachPh} className={`${field} mt-2`} />
+                </label>
+                <label className="block sm:col-span-2">
+                  <span className="text-[15px] font-semibold">{f.message}</span>
+                  <textarea id="cf-message" name="message" rows={4} placeholder={f.messagePh} className={`${field} mt-2 resize-y`} />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-6 w-full cursor-pointer rounded-full bg-accent px-6 py-4 text-[16px] font-semibold text-bg shadow-[0_10px_40px_-12px_rgba(69,176,104,0.6)] transition-colors hover:bg-accent-hi"
+              >
+                {f.submit}
+              </button>
+              <p role="status" aria-live="polite" className={`mt-4 text-[14px] ${status === 'missing' ? 'text-[#ff8a75]' : 'text-dim'}`}>
+                {status === 'missing' && f.missing}
+                {status === 'opening' && (
+                  <>
+                    {f.opening} <span className="text-fg">{profile.email}</span>.
+                  </>
+                )}
+                {status === 'idle' && f.note}
+              </p>
+            </form>
+          </div>
         </Reveal>
       </div>
-
-      <div className="border-b border-line px-4 py-10 md:px-8 md:py-16">
-        <button
-          type="button"
-          onClick={onCopy}
-          className="group block w-full cursor-pointer text-left"
-          aria-describedby="copy-status"
-        >
-          <span className="relative inline-block max-w-full text-[clamp(2.1rem,8.6vw,9.5rem)] leading-[0.95] font-semibold tracking-[-0.055em] break-all transition-colors duration-500 ease-expo group-hover:text-accent sm:break-normal">
-            {profile.email.split('@')[0]}
-            <span className="text-mute transition-colors duration-500 group-hover:text-accent">@</span>
-            {profile.email.split('@')[1]}
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-accent transition-transform duration-700 ease-expo group-hover:scale-x-100 md:h-1"
-            />
-          </span>
-        </button>
-        <p
-          id="copy-status"
-          role="status"
-          aria-live="polite"
-          className={`mt-6 flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] uppercase transition-colors duration-300 ${
-            state === 'copied' ? 'text-accent' : 'text-mute'
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 transition-colors duration-300 ${state === 'copied' ? 'bg-accent' : 'bg-ink/30'}`}
-          />
-          {label}
-        </p>
-      </div>
-
-      <ul className="grid grid-cols-1 md:grid-cols-3">
-        {links.map((l) => (
-          <li key={l.k} className="border-b border-line md:border-r md:last:border-r-0">
-            <a
-              href={l.href}
-              {...(l.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group relative flex items-center justify-between gap-4 px-4 py-6 md:px-8 md:py-8"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-expo group-hover:scale-y-100"
-              />
-              <span className="relative transition-colors duration-300 group-hover:text-paper">
-                <span className="block font-mono text-[11px] tracking-[0.08em] text-mute uppercase transition-colors duration-300 group-hover:text-paper/60">
-                  {l.k}
-                </span>
-                <span className="mt-2 block text-xl tracking-[-0.02em]">{l.v}</span>
-              </span>
-              <Arrow
-                dir={l.ext ? 'up-right' : 'right'}
-                className="relative text-xl transition-[color,translate] duration-500 ease-expo group-hover:translate-x-1 group-hover:text-accent"
-              />
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }
