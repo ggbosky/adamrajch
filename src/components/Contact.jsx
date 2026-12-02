@@ -27,7 +27,7 @@ async function copyText(text) {
 }
 
 const field =
-  'w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[16px] text-fg placeholder:text-dim transition-colors focus:border-accent/70 focus:bg-white/[0.06] focus:outline-none'
+  'w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[16px] text-fg placeholder:text-white/45 transition-colors focus:border-accent/70 focus:bg-white/[0.06] focus:outline-none'
 
 export default function Contact() {
   const { t } = useLang()

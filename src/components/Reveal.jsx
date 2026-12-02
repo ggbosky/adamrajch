@@ -21,7 +21,12 @@ export default function Reveal({ as: Tag = 'div', delay = 0, className = '', chi
       { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
     )
     io.observe(el)
-    return () => io.disconnect()
+    // Safety net: never leave content hidden if the observer doesn't fire (e.g. in some embeds)
+    const fallback = setTimeout(() => setShown(true), 2500)
+    return () => {
+      io.disconnect()
+      clearTimeout(fallback)
+    }
   }, [])
 
   return (
